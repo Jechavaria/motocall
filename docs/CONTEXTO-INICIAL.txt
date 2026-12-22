@@ -1,0 +1,347 @@
+NOTA: documento de partida, escrito ANTES de tocar un equipo real. Se conserva como estaba, salvo nombres
+y la instrucción final. Donde contradiga a CLAUDE.md, al README o a docs/informes/, valen esos: por ejemplo,
+aquí dice que "arriba" es canción anterior y en el Hero probado es la siguiente.
+
+CONTEXTO DEL PROYECTO: APP PARA INTERCOMUNICADORES FREEDCONN
+Fecha: 21 de diciembre de 2026
+Uso: contexto inicial para una sesión de Claude Code (planificar, explorar, experimentar y construir).
+
+Etiquetas de certeza usadas en este documento:
+  [MANUAL]     aparece en una copia del manual o en una página del fabricante o tienda
+  [CONFLICTO]  las copias consultadas se contradicen; verificar con el equipo
+  [HIPÓTESIS]  deducción razonable, sin comprobar
+  [PENDIENTE]  no se encontró información
+
+Aviso: los manuales se leyeron en copias web de terceros (sobre todo manuals.plus) y en un PDF de un distribuidor, mediante extracción automática. Ningún procedimiento se ha probado todavía en un equipo real.
+
+
+======================================================================
+1. EL PROBLEMA Y LO QUE SE QUIERE
+======================================================================
+
+Quiénes
+- El autor y su pareja tienen FreedConn Hero. Casi siempre salen los dos.
+- Ocasionalmente ruedan con amigos, que también tienen Hero.
+- El autor tiene además un segundo casco con un T-Max.
+- Otros amigos tienen el modelo básico y el básico con pantallita (se asume T-COM VB y T-COM SC; confirmar).
+- Son desarrolladores y quieren ir más allá de una app normal.
+
+Dolor
+- Se pierden al emparejar varios equipos, al entrar en modo compartir música y con las demás funciones.
+
+Lo que pidió el usuario
+- Mínimo aceptable: un manual muchísimo más interactivo, con modelo 3D del intercomunicador.
+- Cubrir los modelos que se venden en Colombia: Hero, T-Max, los básicos, FX, R5, etc.
+- Tutoriales animados por objetivo ("quiero conectarme a la red de mis amigos: ¿qué presionamos?").
+- Three.js para representaciones y animaciones.
+- Si es posible: ver qué número (#1 a #6) es cada uno, representar la conexión de forma ordenada y mostrar cómo están ubicados según la señal entre equipos.
+- Si es posible: que la app muestre lo que hace el intercom y le envíe comandos (conectar en red, compartir música).
+- Ideas propias que superen lo ordinario.
+
+
+======================================================================
+2. FREEDCONN HERO: CÓMO FUNCIONA
+======================================================================
+
+Especificaciones [MANUAL]
+- Bluetooth 5.1, 2.4 GHz. Hasta 6 pilotos. Batería 1100 mAh. IP67 (según fichas de venta).
+- Se apaga solo tras 15 min sin actividad ni conexión.
+- Referencia que aparece en manuales: PFC-011 / 2ACB3.
+
+Botones [MANUAL]
+- Encendido/intercom: 2 s enciende, 3 s apaga.
+- Arriba: toque = canción anterior; sostenido = subir volumen.
+- Abajo: toque = canción siguiente; sostenido = bajar volumen.
+- Multifunción: toque = play/pausa, contestar o colgar.
+
+Emparejar celular [MANUAL]
+- Con el equipo APAGADO, sostener encendido 8 s. Elegir el Hero en el Bluetooth del celular.
+- Segundo celular: apagar y repetir con el otro teléfono.
+
+Borrar emparejamientos [MANUAL]
+- Con el equipo ENCENDIDO, sostener 8 s.
+- El manual exige borrarlos en todos los equipos antes de armar un grupo.
+
+Armar grupo de 2 a 6 [MANUAL]
+  1. Borrar emparejamientos en todos.
+  2. Con los equipos apagados, sostener encendido unos 8 s en cada uno (modo emparejamiento).
+  3. UNO SOLO da un toque al botón de intercom para iniciar.
+  4. Esperar: se emparejan solos y cada equipo anuncia su número (#1 a #6).
+  5. Si son 6: ya pueden hablar.
+     Si son 5 o menos: doble toque en el botón de intercom del ÚLTIMO equipo de la fila para iniciar la charla.
+  [CONFLICTO] Una copia sugiere que basta con que un miembro haga la pulsación de 8 s; el PDF indica hacerlo en cada equipo.
+
+Consultar el número propio [MANUAL]
+- Encendido y dentro del grupo: encendido + multifunción durante 3 s.
+
+Salir y volver al grupo [MANUAL]
+- Un toque en intercom: se desconecta del anterior y del siguiente.
+- Otro toque: conecta con el siguiente.
+- Doble toque: conecta con el anterior.
+
+Compartir música [MANUAL]
+- Solo entre DOS Hero.
+  1. Emparejar los dos como intercom de dos personas y apagarlos.
+  2. Conectar ambos a sus celulares y abrir la app de música. (Hay que volver a encenderlos; el manual no lo detalla.)
+  3. Ambos en PAUSA.
+  4. Doble toque en intercom en cualquiera de los dos: entra al modo.
+  5. Toque en multifunción en el equipo que va a compartir.
+  6. Salir: doble toque en intercom en cualquiera.
+- Solo controla la música quien comparte.
+- Para cambiar quién comparte: pausar en ambos y dar play en el nuevo.
+- Una copia dice que si el receptor pulsa multifunción, se termina el modo.
+
+Atajos en conflicto entre copias [CONFLICTO]
+- Rechazar llamada: multifunción 2 s, o botón de bajar volumen/siguiente 2 s.
+- Marcación por voz: multifunción 2 s, o intercom 2 s.
+- Respuesta automática/manual: encendido + siguiente, o encendido + anterior.
+- Cambiar idioma: encendido + multifunción, o encendido + anterior.
+- Emparejar otra marca: multifunción 8 s en espera y luego toque en multifunción o en intercom; el PDF da otra secuencia.
+- Radio FM: la anuncian fichas de venta, pero las guías de operación consultadas no la explican.
+
+Por qué se enredan
+- El mismo gesto (8 s desde apagado) sirve para celular y para grupo.
+- El mismo botón 8 s, pero encendido, BORRA todo.
+- Con 5 o menos falta el doble toque del último. Es la causa sospechosa número uno. [HIPÓTESIS]
+- El grupo se comporta como cadena: un toque de alguien del medio puede partirlo. [HIPÓTESIS basada en el manual]
+
+
+======================================================================
+3. OTROS MODELOS
+======================================================================
+
+T-MAX [MANUAL]
+- Botones: ON/OFF y multifunción (MFB) giratorio.
+- Encender: unos 3 s. LED azul: tres destellos rápidos y luego regular.
+- Emparejar celular: apagado, sostener ON/OFF 6 s hasta oír "Pairing"; LED rojo y azul alternando.
+- Emparejar dos T-Max: ambos apagados y a menos de 1 m; sostener ON/OFF 8 s en los dos hasta que alterne rojo/azul; pulsar ON/OFF en uno. Azul regular = listo.
+- Borrar: sostener ON/OFF; tras el aviso de apagado, seguir 3 s más. LED rojo destella tres veces.
+- Iniciar o terminar intercom: toque en MFB.
+- Conectar con el segundo intercom: MFB dos toques.
+- Grupo de 6 (A a F, de adelante hacia atrás):
+    * A y F no deben quedar emparejados entre sí.
+    * Emparejar A-B (apagar B), B-C (apagar C), C-D (apagar D), D-E (apagar E), E-F.
+    * Conectar en este orden, pulsando ON/OFF: D hacia E, C hacia D, B hacia C, A hacia B.
+- Si alguien recibe una llamada, sale del grupo y vuelve al terminar.
+- A y F admiten dos dispositivos más un miembro; B a E, un dispositivo más dos miembros.
+- Prioridad de audio: llamada > intercom > música/FM.
+- El manual consultado no explica cómo compartir música, aunque las fichas lo anuncian. [PENDIENTE]
+- Solo describe el caso de 6 pilotos; falta el de 3 a 5. [PENDIENTE]
+- Ojo: T-Max, T-Max S, T-Max Pro y T-Max S Pro son variantes distintas. Confirmar cuál es el del usuario.
+
+T-COM SC (con pantalla) [MANUAL, copia de terceros]
+- Empareja hasta 3 pilotos, pero solo hablan 2 a la vez. Hasta 800 m.
+- Celular: botón "A" 5 s hasta ver "PAIRING".
+- Borrar: encendido 8 s hasta ver "CLEARED".
+- Emparejar intercom: sostener encendido/intercom en ambos hasta "PAIRING"; luego toque en uno.
+- Terminar: toque; muestra "CALL END".
+- Compartir música: doble toque en encendido del equipo A con música sonando.
+- FM: doble toque en multifunción.
+
+T-COM VB (básico)
+- Fichas de venta: 800 m, intercom de 2 personas con conexión de 3. Manual sin leer. [PENDIENTE]
+- Una tienda colombiana ofrece una versión "V6 Bluetooth 5.1" que declara 6 pilotos: hay versiones distintas bajo el mismo nombre.
+
+FX
+- Bluetooth 5.0, chip Qualcomm según un comparador. Las fichas varían entre 6 y 10 pilotos.
+- Lo único leído del manual: si sales del grupo, un toque en ON/OFF conecta con el siguiente y dos con el último.
+- Falta leer todo lo demás. [PENDIENTE]
+
+FX PRO, FX PLUS, FREE+, BLADE
+- Son de la gama mesh según tiendas o el fabricante. Cadena y mesh necesitan tutoriales y visualizaciones diferentes.
+
+R1 PLUS, R1 PRO, R3 PRO
+- Tienen cámara y usan otra app, RoadCam.
+
+R5
+- No se encontró ficha ni manual. Confirmar que el nombre sea correcto. [PENDIENTE]
+
+Vistos a la venta en Colombia
+- Hero, T-Max, T-Max Pro, T-Max S Pro, T-COM VB, T-COM SC, FX, FX Pro, FG, Free+.
+
+Mezclar modelos
+- El fabricante afirma que muchos equipos se conectan con otras marcas haciéndose pasar por teléfono, con alcance menor.
+- No se encontró un procedimiento para un grupo Hero + T-Max + T-COM. [PENDIENTE: probar]
+
+
+======================================================================
+4. QUÉ PUEDE SABER Y HACER UNA APP
+======================================================================
+
+Con APIs normales del celular
+- Detectar conexión Bluetooth con el intercom y controlar la reproducción de música.
+- Obtener GPS, compartir ubicación entre celulares y hablar por síntesis de voz.
+
+Sin API pública conocida
+- Número #1 a #6, estado del grupo, señal entre intercoms, comandos de agrupar o compartir música.
+- Solución inmediata: cada persona consulta su número (3 s) y lo ingresa en la app.
+
+Ubicación relativa
+- No hay acceso conocido a la señal entre intercoms, y la intensidad por sí sola no da dirección.
+- GPS de los celulares es la vía práctica.
+- UWB da precisión cercana a 10 cm según Android, pero exige hardware compatible en los teléfonos y es de corto alcance.
+- Android 16 añadió un módulo de ranging (UWB, Channel Sounding, Wi-Fi RTT, RSSI). Depende del hardware.
+
+App oficial: FDC 路翼 (Shenzhen FDC Electronics)
+- iPhone: https://apps.apple.com/us/app/fdc-%E8%B7%AF%E7%BF%BC/id6636541748
+- Android: la página oficial enlaza un archivo en Google Drive, no una ficha de Play Store.
+- Página: https://freedconns.com/app-download/
+- Anuncia: grupos por ID o código, modos de intercom, volúmenes separados, reducción de ruido, batería y firmware.
+- No dice qué modelos soporta.
+- Declara recoger ubicación precisa, nombre, teléfono y fotos o videos. Usar un equipo secundario.
+- Importancia: si detecta el Hero, existe un canal de comandos que se puede estudiar.
+
+
+======================================================================
+5. NIVELES DE LA APP
+======================================================================
+
+NIVEL 1 - MANUAL VIVO (riesgo nulo)
+- Modelos 3D en Three.js, con botones que se hunden, LED y voces simuladas.
+- Entrada por objetivo: "somos 4, queremos hablar", "compartir música con mi pareja".
+- Modo práctica: el usuario presiona el 3D y la app valida toque, doble toque y duración.
+- Funciona sin internet.
+
+NIVEL 2 - ASISTENTE DE GRUPO (riesgo bajo)
+- Sala por QR. Cada celular muestra solo lo que esa persona debe presionar, en sincronía.
+- Cuenta regresiva para las pulsaciones de 8 s.
+- Cada uno confirma su número y se dibuja la cadena en 3D.
+- Diagnóstico: "¿quién dejó de oír a quién?" para ubicar el eslabón roto y dar el arreglo.
+- Grupos guardados.
+
+NIVEL 3 - RODADA EN VIVO (riesgo medio)
+- Mapa con GPS y la cadena dibujada encima.
+- Métrica clave: distancia entre números CONSECUTIVOS, no al líder.
+- Avisos por voz: "el 3 se está alejando del 4". Orden de marcha sugerido.
+- Requiere datos móviles, o una alternativa sin cobertura por definir.
+- La calidad del enlace es estimada, no medida: mostrarlo así.
+
+NIVEL 4 - CONTROL REAL (riesgo alto, viabilidad incierta)
+- Descifrar el protocolo y replicar comandos: agrupar, compartir, leer número y estado.
+- Puede que el Hero no exponga nada.
+
+NIVEL 5 - EL CELULAR COMO INTERCOM (riesgo muy alto)
+- La voz viaja entre celulares; el casco solo aporta audio y micrófono.
+- Permitiría mezclar modelos y superar 6 personas.
+- Dificultades: latencia, batería, viento, segundo plano y convivencia con la música.
+- Referencias abiertas:
+    https://github.com/Eduzyrtin/MotoIntercom   (malla Bluetooth LE entre teléfonos)
+    https://github.com/bp3rry/bt_rider          (Android, voz de grupo con cualquier casco)
+    https://github.com/Subodhsanjayband/moto_intercom   (Flutter, Wi-Fi directo, dos personas)
+    https://github.com/d3vv3/open-motorcycle-intercom   (hardware y firmware abiertos)
+
+RECOMENDACIÓN: primera versión = 1 + 2. Después 3. El 4 como experimento paralelo que no bloquee nada. El 5 solo tras validar una prueba de voz.
+
+
+======================================================================
+6. PROPUESTA TÉCNICA (abierta a discusión)
+======================================================================
+
+- Web primero: TypeScript + Three.js, instalable y sin conexión.
+- Luego Capacitor para empaquetarla, con un plugin en Kotlin para Bluetooth.
+- Android primero: iOS restringe más el acceso a Bluetooth clásico.
+- Backend ligero en tiempo real para salas y ubicación.
+
+Arquitectura sugerida: separar datos de presentación
+- Cada modelo es un archivo de datos: botones, LED, voces, gestos, funciones y límites.
+- Cada procedimiento es una máquina de estados: estado previo, rol, gesto, duración, respuesta esperada, error frecuente y arreglo.
+- Cada dato lleva su nivel de certeza y su fuente.
+- El mismo motor alimenta el tutorial 3D, el modo práctica y el asistente de grupo.
+- Agregar un modelo nuevo no debería exigir código nuevo.
+
+Ejemplo:
+  {
+    "modelo": "hero",
+    "procedimiento": "grupo",
+    "paso": 5,
+    "condicion": "pilotos <= 5",
+    "rol": "ultimo",
+    "boton": "intercom",
+    "gesto": "doble_toque",
+    "certeza": "manual_sin_probar"
+  }
+
+Reglas de producto
+- En marcha: solo voz. Nada que obligue a mirar o tocar la pantalla.
+- Ubicación: solo durante la rodada, con consentimiento y botón visible para apagarla.
+- Modelos 3D propios, sin copiar archivos del fabricante. Medir los equipos reales (Hero: 90 x 48 x 21 mm según manual).
+- Dejar claro que es una app no oficial.
+
+
+======================================================================
+7. EXPERIMENTOS
+======================================================================
+
+E1. Validar el manual del Hero (hacer primero; bastan dos equipos)
+    - Grabar en video cada procedimiento: gesto, duración, LED y voz exacta.
+    - Resolver los atajos marcados en conflicto.
+
+E2. Grupo de 3 a 5 Hero
+    - Comprobar el doble toque del último y cómo se asignan los números.
+    - Ver qué pasa si el del medio pulsa intercom, se apaga o recibe una llamada.
+
+E3. ¿La app oficial detecta el Hero?
+    - Sí: pasar a E4. No: el nivel 4 pierde prioridad, pero hacer E5 antes de descartarlo.
+
+E4. Capturar el protocolo
+    - Android secundario: opciones de desarrollador, activar registro HCI de Bluetooth.
+    - Hacer UNA acción por captura, anotar la hora y abrir el registro en Wireshark.
+    - Buscar tráfico BLE GATT o RFCOMM/SPP y comparar capturas repetidas.
+    - Solo con equipos propios. No enviar comandos desconocidos ni tocar firmware: pueden dejar el equipo inservible.
+
+E5. Inventario Bluetooth
+    - Listar servicios SDP y GATT del Hero y del T-Max, con y sin intercom activo.
+    - Ver si algún cambio delata el estado del grupo.
+
+E6. Mezcla de modelos
+    - Hero + T-Max, Hero + T-COM, T-Max + T-COM. Registrar método, alcance y qué funciones se pierden.
+
+E7. GPS en rodada
+    - Medir precisión, consumo y retraso con dos celulares antes de construir el nivel 3.
+
+E8. Voz entre celulares
+    - Prueba mínima con dos teléfonos y cascos: latencia, calidad de micrófono y efecto sobre la música.
+
+
+======================================================================
+8. PLAN SUGERIDO
+======================================================================
+
+Fase 0: E1, fotos de manuales físicos, medidas y fotos de los equipos.
+Fase 1: Hero en 3D + "conectar grupo" + "compartir música".
+        Listo cuando alguien que nunca lo ha usado lo logra sin ayuda.
+Fase 2: asistente multi-celular por QR.
+        Listo cuando 4 personas arman el grupo al primer intento.
+Fase 3: T-Max, T-COM VB y T-COM SC; luego FX, FX Pro, T-Max Pro y Free+.
+Fase 4: rodada en vivo.
+En paralelo: E3, E4 y E5. Con esos resultados se decide si el nivel 4 sigue.
+
+
+======================================================================
+9. PREGUNTAS ABIERTAS
+======================================================================
+
+- ¿Qué variante exacta de T-Max y de los básicos tienen?
+- ¿El R5 existe con ese nombre en Colombia? ¿Quién tiene uno?
+- ¿Cuántos Hero se pueden reunir para probar?
+- ¿Qué celulares usan los demás? ¿Hay iPhone?
+- ¿Es para el grupo o para publicarla?
+- ¿Las rutas habituales tienen cobertura de datos?
+
+
+======================================================================
+10. FUENTES
+======================================================================
+
+Hero, PDF de distribuidor: https://www.sunnysoft.hu/download/en-navod-pfc-011.pdf
+Hero, copia web:           https://manuals.plus/freedconn/hero-2acb3-bluetooth-helmet-intercom-manual
+Hero, otra copia:          https://manuals.plus/m/fc0776ee9249ca96d3e0df9ca94bd7d5c3d64caeb68d67c6344d483f0e496ecf
+Hero, otra copia:          https://device.report/manuals/freedconn-hero-bluetooth-intercom-operation-guide
+T-Max:                     https://manuals.plus/m/38240eb36a7026bb06cbff82cf6ad683b2bae2eec94f3b760435e7ebcdfad3b6
+T-COM SC:                  https://manuals.plus/asin/B06XFF19L9
+FX (incompleto):           https://manuals.plus/freedconn/fx-helmet-bluetooth-intercom-manual
+Lista de manuales:         https://manuals.plus/category/freedconn
+Otras marcas:              https://freedconns.com/motorcycle-helmet-intercom-system-connect-sena/
+RoadCam:                   https://freedconn-store.com/en-eu/pages/roadcam-app
+Ranging en Android:        https://developer.android.com/reference/android/ranging/RangingManager
+UWB en Android:            https://developer.android.com/develop/connectivity/uwb

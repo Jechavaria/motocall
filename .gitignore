@@ -11,3 +11,4 @@ local.properties
 android/app/src/main/assets/
 # Informes del Laboratorio: pueden traer nombres de otros equipos emparejados
 eslabon-informe-*.txt
+.claude/settings.local.json

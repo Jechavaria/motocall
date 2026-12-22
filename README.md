@@ -40,6 +40,9 @@ En Linux ARM (Termux, proot) agrega `-Pandroid.aapt2FromMavenOverride=/ruta/a/aa
 | `web/src/main.js` | Pantallas |
 | `android/.../Laboratorio.kt` | Bluetooth y puente `window.Nativo` ↔ `window.eslabonNativo(evento)` |
 | `docs/ANALISIS-APP-OFICIAL.md` | Cómo funciona la app oficial y qué respondió un Hero real |
+| `docs/informes/` | Informes del Laboratorio tal como salieron |
+| `docs/CONTEXTO-INICIAL.txt` | Investigación previa: manuales, otros modelos, niveles y experimentos |
+| `CLAUDE.md` | Contexto para trabajar el proyecto con Claude Code |
 
 ## Qué sabemos del Hero
 Probado con un equipo real (Hero original, no V2):
@@ -56,6 +59,9 @@ Probado con un equipo real (Hero original, no V2):
 - Por Bluetooth solo expuso audio, llamadas, control multimedia y batería. **No encontramos un canal para darle órdenes**, así que la app no puede armar el grupo.
 
 Los pasos de grupo y de compartir música vienen del manual y **siguen sin probarse**. La app marca cada paso según su fuente.
+
+## Con Claude Code
+Abre Claude Code en la raíz del repo: lee `CLAUDE.md` solo. `.claude/settings.json` permite compilar, probar y ver registros sin pedir permiso cada vez; revísalo antes de aceptarlo.
 
 ## Ideas para probar
 1. Seguir la guía de grupo con dos Hero y anotar en qué se equivoca.
