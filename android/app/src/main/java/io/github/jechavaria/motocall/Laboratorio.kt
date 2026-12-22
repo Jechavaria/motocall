@@ -1,4 +1,4 @@
-package io.github.jechavaria.motocoll
+package io.github.jechavaria.motocall
 
 import android.annotation.SuppressLint
 import android.bluetooth.*
@@ -227,7 +227,7 @@ class Laboratorio(private val act: MainActivity, private val emitir: (JSONObject
         val am = act.getSystemService(AudioManager::class.java)
         val at = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
         foco = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(at).setOnAudioFocusChangeListener { }.build().also { am.requestAudioFocus(it) }
-        sesion = MediaSession(act, "Motocoll").apply {
+        sesion = MediaSession(act, "MotoCall").apply {
             setCallback(object : MediaSession.Callback() {
                 override fun onMediaButtonEvent(i: Intent): Boolean {
                     @Suppress("DEPRECATION") val k = i.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT) ?: return true
@@ -278,18 +278,18 @@ class Laboratorio(private val act: MainActivity, private val emitir: (JSONObject
     }
 
     @JavascriptInterface fun guardar(texto: String) = act.runOnUiThread {
-        if (texto == guardado) { di("guardado", "Este informe ya está guardado en Descargas/Motocoll."); return@runOnUiThread }
-        val nombre = "motocoll-informe-${System.currentTimeMillis() / 1000}.txt"
+        if (texto == guardado) { di("guardado", "Este informe ya está guardado en Descargas/MotoCall."); return@runOnUiThread }
+        val nombre = "motocall-informe-${System.currentTimeMillis() / 1000}.txt"
         val r = runCatching {
             check(Build.VERSION.SDK_INT >= 29)
             val v = ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, nombre); put(MediaStore.Downloads.MIME_TYPE, "text/plain")
-                put(MediaStore.Downloads.RELATIVE_PATH, "Download/Motocoll")
+                put(MediaStore.Downloads.RELATIVE_PATH, "Download/MotoCall")
             }
             val u = act.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v)!!
             act.contentResolver.openOutputStream(u)!!.use { it.write(texto.toByteArray()) }
         }
-        if (r.isSuccess) { guardado = texto; di("guardado", "Guardado en Descargas/Motocoll/$nombre") }
+        if (r.isSuccess) { guardado = texto; di("guardado", "Guardado en Descargas/MotoCall/$nombre") }
         else act.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto), "Compartir informe"))
     }
 

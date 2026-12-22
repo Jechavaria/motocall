@@ -1,0 +1,10 @@
+<resources>
+    <!-- La entrada del logo la anima la web; aquí se evita que Android muestre el ícono antes. -->
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#060A12</item>
+        <item name="android:statusBarColor">#060A12</item>
+        <item name="android:navigationBarColor">#060A12</item>
+        <item name="android:windowSplashScreenBackground">#060A12</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/vacio</item>
+    </style>
+</resources>

@@ -67,16 +67,20 @@ function pon(titulo, ...x) { $('#titulo').textContent = titulo; const l = x.flat
 const contador = alCambiar => h('div', { class: 'pilotos', role: 'group', 'aria-label': 'Número de pilotos' }, [2, 3, 4, 5, 6].map(n =>
   h('button', { 'aria-pressed': String(n === pilotos), onclick: () => { pilotos = n; guarda('pilotos', n); vibra(10); alCambiar(); } }, String(n))));
 
+const flecha = () => { const t = document.createElement('template'); t.innerHTML = '<svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; return t.content.firstChild; };
 function inicio() {
   const tarjeta = (id, titulo, sub, forma, onclick) => h('button', { class: `tarjeta ${forma}`, 'data-ir': id, 'data-tono': TONO[id], onclick }, dibujos[id](), h('b', {}, titulo), h('span', {}, sub));
   const p = Object.fromEntries(procedimientos.map(x => [x.id, x])), guiar = (id, forma) => tarjeta(id, p[id].titulo, p[id].sub, forma, () => { guia = { p: p[id], i: 0, practica: false }; ir('guia'); });
   const pan = (id, t, s, forma) => tarjeta(id, t, s, forma, () => ir(id));
-  pon('Motocoll', h('h2', { class: 'lema' }, '¿Qué quieren hacer?'),
+  const renglon = (id, t, s, f) => h('button', { class: 'renglon', 'data-ir': id, 'data-tono': TONO[id], onclick: f }, dibujos[id](), h('span', {}, h('b', {}, t), s), flecha());
+  pon('MotoCall', h('h2', { class: 'lema' }, '¿Qué quieren hacer?'),
     guiar('grupo', 'ancha estrella'), h('div', { class: 'par' }, guiar('musica', ''), guiar('celular', '')),
     pan('fila', 'Alguien no oye', 'Encuentren dónde se cortó la fila', 'ancha'),
-    h('div', { class: 'par' }, guiar('volver', ''), guiar('borrar', '')),
-    h('div', { class: 'par' }, pan('explorar', 'Explorar los botones', 'Qué hace cada gesto', ''), pan('lab', 'Laboratorio Bluetooth', 'Qué expone tu equipo', '')),
-    h('p', { class: 'nota' }, 'Pasos para el Hero original. El HERO V2 lleva su nombre en el borde y puede funcionar distinto. App no oficial. Úsala con la moto detenida.'));
+    h('div', { class: 'renglones' }, ['volver', 'borrar'].map(id => renglon(id, p[id].titulo, p[id].sub, () => { guia = { p: p[id], i: 0, practica: false }; ir('guia'); })),
+      renglon('explorar', 'Explorar los botones', 'Qué hace cada gesto', () => ir('explorar')), renglon('lab', 'Laboratorio Bluetooth', 'Qué responde tu equipo', () => ir('lab'))),
+    h('p', { class: 'nota' }, 'Pasos para el Hero original. El HERO V2 lleva su nombre en el borde y puede funcionar distinto. App no oficial. Úsala con la moto detenida.'),
+    h('footer', { class: 'pie' }, dibujos.marca(), h('span', {}, `Versión ${VERSION}`)));
+  $('#titulo').replaceChildren('Moto', h('em', {}, 'Call'));
 }
 
 // Dibujo del gesto. En los sostenidos, la barra muestra a qué segundo se enciende cada luz.
@@ -150,15 +154,15 @@ function fila() {
     h('article', { class: 'paso' }, h('h2', {}, `Entre el ${roto} y el ${roto + 1}`), h('ol', { class: 'arreglos' }, diagnostico(pilotos, roto).map((x, i) => h('li', { style: `--i:${i}` }, x.texto, h('small', {}, CERTEZA[x.certeza]))))));
 }
 
-// ---- laboratorio: todo lo nativo llega por window.motocollNativo(evento)
+// ---- laboratorio: todo lo nativo llega por window.motocallNativo(evento)
 const N = window.Nativo; let informe = null;
-window.motocollNativo = e => oyente(e);
-window.motocollAtras = () => { if (pantalla === 'inicio') return false; if (pantalla === 'prueba') { N.botones(false); ir('lab', 'atras'); return true; } if (pantalla === 'lab' && N) { N.detener(); informe = null; } ir('inicio'); return true; };
-$('#volver').addEventListener('click', () => window.motocollAtras());
+window.motocallNativo = e => oyente(e);
+window.motocallAtras = () => { if (pantalla === 'inicio') return false; if (pantalla === 'prueba') { N.botones(false); ir('lab', 'atras'); return true; } if (pantalla === 'lab' && N) { N.detener(); informe = null; } ir('inicio'); return true; };
+$('#volver').addEventListener('click', () => window.motocallAtras());
 
 function lab() {
   if (!N) { pon('Laboratorio Bluetooth', h('p', {}, 'Esta parte solo funciona en la app instalada en Android.')); return; }
-  informe ||= { app: '0.8.0', eventos: [], pruebas: {} };
+  informe ||= { app: VERSION, eventos: [], pruebas: {} };
   let escuchando = false, faltan = false;
   const lista = h('div', { class: 'lista' }), log = h('ol', { class: 'log' }, informe.eventos.map(t => h('li', {}, t.replace(/^\S+ (?:[ap]\.?\s?m\.? )?/i, '')))), estado = h('p', { class: 'aviso', role: 'status' }), radar = h('div', { class: 'radar', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
   const guardar = botonGuardar(), oir = h('button', { id: 'oir', 'aria-pressed': 'false', onclick: () => { oir.disabled = true; N.botones(!escuchando); } }), busca = si => radar.classList.toggle('activo', si);
@@ -185,7 +189,7 @@ const anota = e => informe.eventos.push(`${new Date(e.t || Date.now()).toLocaleT
 function botonGuardar() {
   const b = h('button', { id: 'guardar', onclick: () => { b.disabled = true; b.textContent = 'Guardando…'; N.guardar(JSON.stringify(informe, null, 2)); setTimeout(() => { if (b.textContent === 'Guardando…') b.libera(); }, 4000); } }, 'Guardar informe');
   b.libera = () => { b.disabled = false; b.classList.remove('hecho'); b.textContent = 'Guardar informe'; };
-  b.listo = () => { b.disabled = true; b.classList.add('hecho'); b.textContent = '✓ Guardado en Descargas/Motocoll'; avisa('Informe guardado'); };
+  b.listo = () => { b.disabled = true; b.classList.add('hecho'); b.textContent = '✓ Guardado en Descargas/MotoCall'; avisa('Informe guardado'); };
   return b;
 }
 
@@ -223,3 +227,22 @@ function prueba() {
 }
 addEventListener('scroll', () => document.body.classList.toggle('pegado', scrollY > 58), { passive: true });
 $('#marca').append(dibujos.marca()); pinta('inicio');
+
+// ---- entrada: el logo aparece solo, viaja a su sitio en el encabezado y el inicio se arma detrás
+(function entrada() {
+  const caja = $('#intro'), fin = () => { document.body.classList.remove('intro', 'llega'); caja.remove(); };
+  const logo = caja.appendChild(dibujos.marca());
+  if (!logo.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { fin(); return; }
+  let ido = false;
+  const viaja = () => {
+    if (ido) return; ido = true;
+    const a = logo.getBoundingClientRect(), b = $('#marca svg').getBoundingClientRect();
+    document.body.classList.add('llega'); document.body.classList.remove('intro'); escena.entra();
+    caja.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-out', fill: 'forwards' });
+    const v = logo.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})` }], { duration: 620, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'forwards' });
+    v.onfinish = fin; setTimeout(() => { if (caja.isConnected) fin(); }, 1200);
+  };
+  // Dos cuadros de espera: así el arranque del 3D no le roba fluidez a la animación.
+  requestAnimationFrame(() => requestAnimationFrame(() => { caja.classList.add('nace'); setTimeout(viaja, 1450); }));
+  caja.addEventListener('pointerdown', viaja);
+})();

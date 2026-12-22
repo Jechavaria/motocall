@@ -1,4 +1,4 @@
-package io.github.jechavaria.motocoll
+package io.github.jechavaria.motocall
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -41,7 +41,7 @@ class MainActivity : Activity() {
     private var tapada = false
     private fun emitir(e: JSONObject) { e.put("t", System.currentTimeMillis()); runOnUiThread { if (tapada) espera.add(e) else entrega(e) } }
     private fun entrega(e: JSONObject) {
-        if (!isDestroyed) web.evaluateJavascript("window.motocollNativo && window.motocollNativo($e)", null)
+        if (!isDestroyed) web.evaluateJavascript("window.motocallNativo && window.motocallNativo($e)", null)
     }
 
     /** Ejecuta [f] en el hilo principal cuando haya permiso de Bluetooth. */
@@ -60,7 +60,7 @@ class MainActivity : Activity() {
 
     @Deprecated("Suficiente para targetSdk 34")
     override fun onBackPressed() {
-        web.evaluateJavascript("window.motocollAtras ? window.motocollAtras() : false") { if (it != "true") finish() }
+        web.evaluateJavascript("window.motocallAtras ? window.motocallAtras() : false") { if (it != "true") finish() }
     }
 
     override fun dispatchKeyEvent(e: KeyEvent): Boolean {

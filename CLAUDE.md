@@ -1,4 +1,4 @@
-# Motocoll: contexto para Claude Code
+# MotoCall: contexto para Claude Code
 
 App Android no oficial para intercomunicadores FreedConn Hero. La interfaz es web (Three.js, sin framework) dentro de un WebView en Kotlin. Todo está en español: código, textos y documentación.
 
@@ -12,14 +12,16 @@ cd android && ./gradlew assembleDebug
 - Tras cambiar algo en `web/src`, ejecuta `npm run build` antes de `npm test`: `pantallas.test.mjs` prueba los archivos ya empaquetados en `android/app/src/main/assets`.
 - En Linux ARM, agrega a Gradle `-Pandroid.aapt2FromMavenOverride=/ruta/a/aapt2`.
 - Vista previa del modelo sin tarjeta gráfica, desde `web/`: `node test/dibuja.mjs salida.ppm textura.ppm .08 -.2 .05 intercom` (giro x, y, z y botón presionado). La textura es `src/img/panel-azul.png` convertida a PPM.
-- La versión está en tres sitios: `android/app/build.gradle.kts`, `web/package.json` y `app:` en `lab()` de `main.js`.
+- La versión visible sale de `web/package.json`. En `android/app/build.gradle.kts` solo se sube `versionCode`.
 
 ## Cómo se conecta
 - `web/src/hero.js` son los datos. Un cambio de pasos, gestos o tiempos debería empezar y casi siempre terminar ahí.
-- Puente: la web llama a `window.Nativo` (`equipos`, `inspeccionar(id)`, `botones(bool)`, `guardar(texto)`, `detener`). Kotlin responde con `window.motocollNativo(evento)`.
+- Puente: la web llama a `window.Nativo` (`equipos`, `inspeccionar(id)`, `botones(bool)`, `guardar(texto)`, `detener`). Kotlin responde con `window.motocallNativo(evento)`.
 - Eventos: `equipos`, `dato`, `fin`, `error`, `guardado`, `escucha`, `tecla` (`siguiente`, `anterior`, `multi`), `volumen` (`sube`), `foco`, `enlace` (`conectado`). Llevan `t`, la hora real, porque se guardan mientras otra pantalla tapa la app.
 - El 3D dibuja bajo demanda: si algo se anima, hay que pedir cuadros con `pide()`.
 - Los botones de los lados y del panel son zonas transparentes sobre una sola pieza.
+
+- La entrada animada (`#intro`) corre una sola vez, se salta con un toque y no aparece si el celular pide menos movimiento.
 
 ## Reglas del proyecto
 1. **Cada paso lleva su `certeza`**: `probado` (visto en un equipo), `manual`, `conflicto` o `hipotesis`. No inventes gestos, voces ni luces, y no subas algo a `probado` sin evidencia.
