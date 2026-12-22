@@ -10,5 +10,6 @@ local.properties
 # Lo genera web/construir.sh
 android/app/src/main/assets/
 # Informes del Laboratorio: pueden traer nombres de otros equipos emparejados
-eslabon-informe-*.txt
+motocoll-informe-*.txt
 .claude/settings.local.json
+eslabon-informe-*.txt

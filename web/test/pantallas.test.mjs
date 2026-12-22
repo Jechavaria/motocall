@@ -22,10 +22,10 @@ test('6 pilotos quita el paso del último', () => {
 });
 test('laboratorio y botón atrás', () => {
   const ll = []; const N = Object.fromEntries(['equipos', 'inspeccionar', 'botones', 'guardar', 'detener'].map(k => [k, (...a) => ll.push([k, ...a])]));
-  const { w, clic, q, txt, errores } = abre(N); assert.equal(w.eslabonAtras(), false); clic('[data-ir=lab]'); clic('.principal');
-  w.eslabonNativo({ tipo: 'equipos', lista: [{ id: 0, nombre: 'Hero', conectado: true, bateria: 70 }] }); assert.match(txt(), /batería 70/); q('.lista .opcion').click();
-  w.eslabonNativo({ tipo: 'dato', texto: 'uno' }); w.eslabonNativo({ tipo: 'fin', gaia: true }); assert.match(txt(), /Encontré GAIA/);
-  assert.equal(w.eslabonAtras(), true); assert.deepEqual(ll.map(x => x[0]), ['equipos', 'inspeccionar', 'detener']); assert.deepEqual(errores, []);
+  const { w, clic, q, txt, errores } = abre(N); assert.equal(w.motocollAtras(), false); clic('[data-ir=lab]'); clic('.principal');
+  w.motocollNativo({ tipo: 'equipos', lista: [{ id: 0, nombre: 'Hero', conectado: true, bateria: 70 }] }); assert.match(txt(), /batería 70/); q('.lista .opcion').click();
+  w.motocollNativo({ tipo: 'dato', texto: 'uno' }); w.motocollNativo({ tipo: 'fin', gaia: true }); assert.match(txt(), /Encontré GAIA/);
+  assert.equal(w.motocollAtras(), true); assert.deepEqual(ll.map(x => x[0]), ['equipos', 'inspeccionar', 'detener']); assert.deepEqual(errores, []);
 });
 test('el color elegido se guarda', () => {
   const { w, q, clic } = abre(); clic('[data-ir=explorar]'); clic('[data-color=grafito]'); assert.equal(q('[data-color=grafito]').getAttribute('aria-pressed'), 'true'); assert.equal(w.localStorage.getItem('color'), 'grafito');
@@ -39,23 +39,23 @@ test('ninguna pantalla muestra restos de código', () => {
 });
 test('los botones del casco se reflejan y se dejan de escuchar al salir', () => {
   const ll = []; const N = Object.fromEntries(['equipos', 'inspeccionar', 'botones', 'guardar', 'detener'].map(k => [k, (...a) => ll.push([k, ...a])]));
-  const { w, clic, txt, errores } = abre(N); clic('[data-ir=explorar]'); clic('#real'); w.eslabonNativo({ tipo: 'tecla', tecla: 'anterior' }); assert.match(txt(), /canción anterior/);
-  assert.equal(w.eslabonAtras(), true); assert.deepEqual(ll, [['botones', true], ['botones', false]]); assert.deepEqual(errores, []);
+  const { w, clic, txt, errores } = abre(N); clic('[data-ir=explorar]'); clic('#real'); w.motocollNativo({ tipo: 'tecla', tecla: 'anterior' }); assert.match(txt(), /canción anterior/);
+  assert.equal(w.motocollAtras(), true); assert.deepEqual(ll, [['botones', true], ['botones', false]]); assert.deepEqual(errores, []);
 });
 const falso = () => { const ll = []; return { ll, N: Object.fromEntries(['equipos', 'inspeccionar', 'botones', 'guardar', 'detener'].map(k => [k, (...a) => ll.push([k, ...a])])) }; };
 test('guardar y escuchar se confirman a la vista y no dejan repetir', () => {
   const { ll, N } = falso(), { w, q, clic, errores } = abre(N); clic('[data-ir=lab]'); clic('#oir'); assert.equal(q('#oir').disabled, true);
-  w.eslabonNativo({ tipo: 'escucha', activo: true }); assert.match(q('#oir').textContent, /Escuchando/); assert.match(q('#confirma.sale').textContent, /Escuchando/);
-  clic('#guardar'); clic('#guardar'); clic('#guardar'); assert.equal(ll.filter(x => x[0] === 'guardar').length, 1); w.eslabonNativo({ tipo: 'guardado', texto: 'x' });
+  w.motocollNativo({ tipo: 'escucha', activo: true }); assert.match(q('#oir').textContent, /Escuchando/); assert.match(q('#confirma.sale').textContent, /Escuchando/);
+  clic('#guardar'); clic('#guardar'); clic('#guardar'); assert.equal(ll.filter(x => x[0] === 'guardar').length, 1); w.motocollNativo({ tipo: 'guardado', texto: 'x' });
   assert.match(q('#guardar').textContent, /✓ Guardado/); assert.match(q('#confirma.sale').textContent, /Informe guardado/); clic('#guardar'); assert.equal(ll.filter(x => x[0] === 'guardar').length, 1);
-  w.eslabonNativo({ tipo: 'dato', texto: 'nuevo' }); assert.equal(q('#guardar').disabled, false); assert.deepEqual(errores, []);
+  w.motocollNativo({ tipo: 'dato', texto: 'nuevo' }); assert.equal(q('#guardar').disabled, false); assert.deepEqual(errores, []);
 });
 test('la prueba guiada exige el sentido del volumen, pregunta por el botón de adelante y aprende qué botón adelanta', async () => {
-  const { ll, N } = falso(), { w, q, clic, txt, errores } = abre(N), ev = async e => { w.eslabonNativo(e); await espera(1600); };
+  const { ll, N } = falso(), { w, q, clic, txt, errores } = abre(N), ev = async e => { w.motocollNativo(e); await espera(1600); };
   clic('[data-ir=lab]'); clic('#guiada'); assert.match(txt(), /1 de 7/);
   await ev({ tipo: 'tecla', tecla: 'siguiente' }); assert.match(txt(), /Bajar, un toque/); await ev({ tipo: 'tecla', tecla: 'anterior' }); await ev({ tipo: 'volumen', sube: true }); await ev({ tipo: 'volumen', sube: true }); assert.match(txt(), /Bajar, sostenido/); clic('#nada'); await espera(30);
   await ev({ tipo: 'tecla', tecla: 'multi' }); await ev({ tipo: 'foco', tiene: false, t: 1 }); assert.match(txt(), /Botón de adelante/); clic('#reloj'); assert.match(q('#reloj').textContent, /^0 s/); q('.opciones button').click(); await espera(1000);
   assert.match(txt(), /Prueba terminada/); assert.equal(w.localStorage.getItem('arriba'), 'siguiente'); await espera(800);
   const inf = JSON.parse(ll.find(x => x[0] === 'guardar')[1]); assert.equal(inf.pruebas.intercom, 'Tonos y luego uno largo'); assert.equal(inf.pruebas.bajarSostenido, 'sin respuesta');
-  w.eslabonAtras(); assert.match(txt(), /Probar los botones/); w.eslabonAtras(); clic('[data-ir=explorar]'); clic('#real'); w.eslabonNativo({ tipo: 'tecla', tecla: 'siguiente' }); assert.match(txt(), /Subir \/ siguiente/); assert.deepEqual(errores, []);
+  w.motocollAtras(); assert.match(txt(), /Probar los botones/); w.motocollAtras(); clic('[data-ir=explorar]'); clic('#real'); w.motocollNativo({ tipo: 'tecla', tecla: 'siguiente' }); assert.match(txt(), /Subir \/ siguiente/); assert.deepEqual(errores, []);
 });

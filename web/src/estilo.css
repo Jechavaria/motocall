@@ -55,7 +55,7 @@ main>*{animation:entra .55s var(--sale) backwards;animation-delay:calc(var(--n,0
 .gira{transform-origin:32px 24px;animation:gira 3.4s var(--sale) infinite}@keyframes gira{0%,25%{transform:rotate(0)}75%,100%{transform:rotate(-360deg)}}
 .corte{stroke:#fff;stroke-width:5;animation:falla 1.5s infinite}@keyframes falla{0%,55%,100%{opacity:1}65%,80%{opacity:.2}}
 .toque{stroke:var(--c);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:toque 2s calc(var(--i,0)*.35s) infinite}@keyframes toque{from{transform:none;opacity:.9}70%,to{transform:scale(2.6);opacity:0}}
-.d-marca .linea{stroke:var(--texto);stroke-width:5}.une{stroke:var(--azul);stroke-width:5;stroke-dasharray:16;animation:une .8s .3s var(--sale) backwards}@keyframes une{from{stroke-dashoffset:16;opacity:0}}
+.d-marca .linea{stroke:var(--texto);stroke-width:4}.d-marca .onda{fill:none;stroke:var(--azul);stroke-width:3.5;stroke-linecap:round;animation:llama 2.4s ease-in-out infinite}.d-marca .onda+.onda{animation-delay:.25s}@keyframes llama{0%,60%,100%{opacity:1}30%{opacity:.25}}.une{stroke:var(--azul);stroke-width:5;stroke-dasharray:16;animation:une .8s .3s var(--sale) backwards}@keyframes une{from{stroke-dashoffset:16;opacity:0}}
 
 /* Guía */
 .avance{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--suave);font-size:15px;white-space:nowrap}.tramos{display:flex;flex:1;gap:5px}.tramos i{flex:1;height:6px;border-radius:3px;background:#ffffff24;overflow:hidden}.tramos i::after{content:"";display:block;height:100%;background:var(--tono);border-radius:3px;transform:translateX(-101%)}

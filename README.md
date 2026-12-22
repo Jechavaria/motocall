@@ -1,4 +1,4 @@
-# Eslabón
+# Motocoll
 
 App Android no oficial para intercomunicadores de moto **FreedConn Hero**: un manual interactivo con el equipo en 3D, guías paso a paso y un laboratorio Bluetooth de solo lectura.
 
@@ -10,7 +10,7 @@ Nació porque armar un grupo es enredado: el mismo botón enciende, empareja, bu
 - **Guías:** hablar en grupo, compartir música, conectar el celular, volver al grupo y borrar todo. Tienen modo práctica.
 - **Modelo 3D:** los botones se presionan y los LED siguen tiempos medidos en un equipo real.
 - **¿Dónde se cortó?:** ayuda a encontrar qué pareja de la fila falló.
-- **Laboratorio Bluetooth:** lista servicios, detecta qué botones llegan al celular y guarda un informe en `Download/Eslabon/`.
+- **Laboratorio Bluetooth:** lista servicios, detecta qué botones llegan al celular y guarda un informe en `Download/Motocoll/`.
 
 ## Compilar
 Necesitas Node 22 o superior, JDK 17 o 21 y el SDK de Android con la plataforma 36.
@@ -38,7 +38,7 @@ En Linux ARM (Termux, proot) agrega `-Pandroid.aapt2FromMavenOverride=/ruta/a/aa
 | `web/src/escena.js`, `presion.js` | Escena Three.js, cámara, luces y hundimiento de los botones |
 | `web/src/gestos.js` | Reconoce toque, doble toque y sostener |
 | `web/src/main.js` | Pantallas |
-| `android/.../Laboratorio.kt` | Bluetooth y puente `window.Nativo` ↔ `window.eslabonNativo(evento)` |
+| `android/.../Laboratorio.kt` | Bluetooth y puente `window.Nativo` ↔ `window.motocollNativo(evento)` |
 | `docs/ANALISIS-APP-OFICIAL.md` | Cómo funciona la app oficial y qué respondió un Hero real |
 | `docs/informes/` | Informes del Laboratorio tal como salieron |
 | `docs/CONTEXTO-INICIAL.txt` | Investigación previa: manuales, otros modelos, niveles y experimentos |

@@ -1,6 +1,6 @@
-# Eslabón: contexto para Claude Code
+# Motocoll: contexto para Claude Code
 
-App Android no oficial para intercomunicadores FreedConn Hero. La interfaz es web (Three.js, sin framework) dentro de un WebView en Kotlin. Todo está en español: código, textos y documentación. "Eslabón" es un nombre provisional.
+App Android no oficial para intercomunicadores FreedConn Hero. La interfaz es web (Three.js, sin framework) dentro de un WebView en Kotlin. Todo está en español: código, textos y documentación.
 
 El objetivo es que alguien que nunca ha usado el equipo logre armar un grupo sin ayuda.
 
@@ -16,7 +16,7 @@ cd android && ./gradlew assembleDebug
 
 ## Cómo se conecta
 - `web/src/hero.js` son los datos. Un cambio de pasos, gestos o tiempos debería empezar y casi siempre terminar ahí.
-- Puente: la web llama a `window.Nativo` (`equipos`, `inspeccionar(id)`, `botones(bool)`, `guardar(texto)`, `detener`). Kotlin responde con `window.eslabonNativo(evento)`.
+- Puente: la web llama a `window.Nativo` (`equipos`, `inspeccionar(id)`, `botones(bool)`, `guardar(texto)`, `detener`). Kotlin responde con `window.motocollNativo(evento)`.
 - Eventos: `equipos`, `dato`, `fin`, `error`, `guardado`, `escucha`, `tecla` (`siguiente`, `anterior`, `multi`), `volumen` (`sube`), `foco`, `enlace` (`conectado`). Llevan `t`, la hora real, porque se guardan mientras otra pantalla tapa la app.
 - El 3D dibuja bajo demanda: si algo se anima, hay que pedir cuadros con `pide()`.
 - Los botones de los lados y del panel son zonas transparentes sobre una sola pieza.

@@ -10,7 +10,7 @@ export const dibujos = {
   fila: () => svg('d-fila', '0 0 220 48', `<path class="hilo" d="M20 24H88M132 24H200"/><path class="corte" d="M102 16l16 16M118 16l-16 16"/>${nodos([20, 76, 144, 200])}`),
   explorar: () => svg('d-explorar', '0 0 64 48', '<circle class="toque" cx="32" cy="24" r="8"/><circle class="toque" style="--i:1" cx="32" cy="24" r="8"/><circle class="nd" cx="32" cy="24" r="8"/>'),
   lab: () => svg('d-lab', '0 0 64 48', '<path class="linea" d="M4 24h12l6-14 9 28 8-20 5 6h16"/><path class="pulso" d="M4 24h12l6-14 9 28 8-20 5 6h16" pathLength="100"/>'),
-  marca: () => svg('d-marca', '0 0 48 28', '<path class="linea" d="M20 5h-6a9 9 0 0 0 0 18h6M28 5h6a9 9 0 0 1 0 18h-6"/><path class="une" d="M16 14h16"/>'),
+  marca: () => svg('d-marca', '0 0 48 28', '<path class="linea" d="M25 24H11a5 5 0 0 1-5-5v-4a11 11 0 0 1 22 0"/><path class="une" d="M18 15h10"/><path class="onda" d="M35 10a8 8 0 0 1 0 10"/><path class="onda" d="M41 6a14 14 0 0 1 0 18"/>'),
   listo: () => svg('d-listo', '0 0 120 120', '<circle class="aro" cx="60" cy="60" r="50" pathLength="100"/><circle class="aro eco" cx="60" cy="60" r="50"/><path class="visto" d="M38 62l15 15 30-33" pathLength="100"/>'),
 };
 

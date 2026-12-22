@@ -71,7 +71,7 @@ function inicio() {
   const tarjeta = (id, titulo, sub, forma, onclick) => h('button', { class: `tarjeta ${forma}`, 'data-ir': id, 'data-tono': TONO[id], onclick }, dibujos[id](), h('b', {}, titulo), h('span', {}, sub));
   const p = Object.fromEntries(procedimientos.map(x => [x.id, x])), guiar = (id, forma) => tarjeta(id, p[id].titulo, p[id].sub, forma, () => { guia = { p: p[id], i: 0, practica: false }; ir('guia'); });
   const pan = (id, t, s, forma) => tarjeta(id, t, s, forma, () => ir(id));
-  pon('Eslabón', h('h2', { class: 'lema' }, '¿Qué quieren hacer?'),
+  pon('Motocoll', h('h2', { class: 'lema' }, '¿Qué quieren hacer?'),
     guiar('grupo', 'ancha estrella'), h('div', { class: 'par' }, guiar('musica', ''), guiar('celular', '')),
     pan('fila', 'Alguien no oye', 'Encuentren dónde se cortó la fila', 'ancha'),
     h('div', { class: 'par' }, guiar('volver', ''), guiar('borrar', '')),
@@ -150,15 +150,15 @@ function fila() {
     h('article', { class: 'paso' }, h('h2', {}, `Entre el ${roto} y el ${roto + 1}`), h('ol', { class: 'arreglos' }, diagnostico(pilotos, roto).map((x, i) => h('li', { style: `--i:${i}` }, x.texto, h('small', {}, CERTEZA[x.certeza]))))));
 }
 
-// ---- laboratorio: todo lo nativo llega por window.eslabonNativo(evento)
+// ---- laboratorio: todo lo nativo llega por window.motocollNativo(evento)
 const N = window.Nativo; let informe = null;
-window.eslabonNativo = e => oyente(e);
-window.eslabonAtras = () => { if (pantalla === 'inicio') return false; if (pantalla === 'prueba') { N.botones(false); ir('lab', 'atras'); return true; } if (pantalla === 'lab' && N) { N.detener(); informe = null; } ir('inicio'); return true; };
-$('#volver').addEventListener('click', () => window.eslabonAtras());
+window.motocollNativo = e => oyente(e);
+window.motocollAtras = () => { if (pantalla === 'inicio') return false; if (pantalla === 'prueba') { N.botones(false); ir('lab', 'atras'); return true; } if (pantalla === 'lab' && N) { N.detener(); informe = null; } ir('inicio'); return true; };
+$('#volver').addEventListener('click', () => window.motocollAtras());
 
 function lab() {
   if (!N) { pon('Laboratorio Bluetooth', h('p', {}, 'Esta parte solo funciona en la app instalada en Android.')); return; }
-  informe ||= { app: '0.7.0', eventos: [], pruebas: {} };
+  informe ||= { app: '0.8.0', eventos: [], pruebas: {} };
   let escuchando = false, faltan = false;
   const lista = h('div', { class: 'lista' }), log = h('ol', { class: 'log' }, informe.eventos.map(t => h('li', {}, t.replace(/^\S+ (?:[ap]\.?\s?m\.? )?/i, '')))), estado = h('p', { class: 'aviso', role: 'status' }), radar = h('div', { class: 'radar', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
   const guardar = botonGuardar(), oir = h('button', { id: 'oir', 'aria-pressed': 'false', onclick: () => { oir.disabled = true; N.botones(!escuchando); } }), busca = si => radar.classList.toggle('activo', si);
@@ -185,7 +185,7 @@ const anota = e => informe.eventos.push(`${new Date(e.t || Date.now()).toLocaleT
 function botonGuardar() {
   const b = h('button', { id: 'guardar', onclick: () => { b.disabled = true; b.textContent = 'Guardando…'; N.guardar(JSON.stringify(informe, null, 2)); setTimeout(() => { if (b.textContent === 'Guardando…') b.libera(); }, 4000); } }, 'Guardar informe');
   b.libera = () => { b.disabled = false; b.classList.remove('hecho'); b.textContent = 'Guardar informe'; };
-  b.listo = () => { b.disabled = true; b.classList.add('hecho'); b.textContent = '✓ Guardado en Descargas/Eslabon'; avisa('Informe guardado'); };
+  b.listo = () => { b.disabled = true; b.classList.add('hecho'); b.textContent = '✓ Guardado en Descargas/Motocoll'; avisa('Informe guardado'); };
   return b;
 }
 
