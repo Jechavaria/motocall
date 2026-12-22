@@ -71,3 +71,9 @@ Abre Claude Code en la raíz del repo: lee `CLAUDE.md` solo. `.claude/settings.j
 
 ## Cuidado
 El laboratorio solo lee, y conviene que siga así. La app oficial tiene comandos de actualización de firmware (`0x0640` a `0x0642`): enviarlos a ciegas puede dañar un equipo.
+
+## Participar
+Cualquiera puede usar, copiar y mejorar este proyecto. Haz un fork y abre un pull request, o cuenta en un issue qué probaste, con qué modelo y qué pasó. Los videos de luces y tonos ayudan mucho; tapa el número de serie y no subas datos personales.
+
+## Licencia
+[MIT](LICENSE). No cubre la marca ni el logo de FreedConn, que son de sus dueños. Usa [Three.js](https://threejs.org) (MIT) y la fuente [Saira](https://fontsource.org/fonts/saira) (OFL 1.1).
