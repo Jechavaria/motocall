@@ -1,0 +1,13 @@
+node_modules/
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.jks
+*.keystore
+.env*
+# Lo genera web/construir.sh
+android/app/src/main/assets/
+# Informes del Laboratorio: pueden traer nombres de otros equipos emparejados
+eslabon-informe-*.txt
