@@ -9,7 +9,7 @@ android {
         applicationId = "io.github.jechavaria.motocall"
         minSdk = 26
         targetSdk = 34
-        versionCode = 9
+        versionCode = 11
         // La versión visible sale de web/package.json; aquí solo se sube versionCode.
         versionName = (groovy.json.JsonSlurper().parse(file("../../web/package.json")) as Map<*, *>)["version"] as String
     }

@@ -41,6 +41,9 @@ class Laboratorio(private val act: MainActivity, private val emitir: (JSONObject
     private val porAbandono = Runnable { callar() }
     /** Momento de la última tecla de volumen del propio celular, para no confundirla con el casco. */
     var teclaPropia = 0L
+    @Volatile var bordes = "0,0"
+    /** Alto de la barra de estado y de la de gestos, en píxeles de la web. */
+    @JavascriptInterface fun margenes() = bordes
     private var gaia = false
 
     private fun di(tipo: String, texto: String) = emitir(JSONObject().put("tipo", tipo).put("texto", texto))

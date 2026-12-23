@@ -28,15 +28,15 @@ export function queHace(modelo, estado, g) {
   return x ? x.hace : null;
 }
 
-const nombre = g => g.tipo === 'toque' ? 'un toque' : g.tipo === 'doble' ? 'doble toque' : `sostener ${Math.round(g.seg)} s`;
+const nombre = (g, rueda) => rueda ? (g.tipo === 'sostener' ? 'girar y sostener' : g.tipo === 'doble' ? 'dos giros cortos' : 'un giro corto') : g.tipo === 'toque' ? 'un toque' : g.tipo === 'doble' ? 'doble toque' : `sostener ${Math.round(g.seg)} s`;
 
 export function evaluar(modelo, paso, g) {
   const q = paso.gesto, bien = g.boton === paso.boton && g.tipo === q.tipo && (q.tipo !== 'sostener' || g.seg >= q.seg - 0.3);
   if (bien) return { bien: true, texto: 'Eso es.' };
   const efecto = queHace(modelo, paso.estado, g);
-  let texto = g.boton !== paso.boton ? `Ese es ${modelo.botones[g.boton].nombre}. Busca ${modelo.botones[paso.boton].nombre}, en el ${modelo.botones[paso.boton].donde}.`.replace('en el esquina', 'en la esquina')
-    : `Hiciste ${nombre(g)} y toca ${nombre(q)}.`;
-  if (g.boton === paso.boton && q.seg === 8 && paso.estado === 'apagado' && g.tipo === 'sostener') texto += ' Soltaste antes de que alternaran rojo y azul.';
+  const R = modelo.botones[paso.boton].rueda; let texto = g.boton !== paso.boton ? `Ese es ${modelo.botones[g.boton].nombre}. Busca ${modelo.botones[paso.boton].nombre}: ${modelo.botones[paso.boton].donde}.`
+    : `Hiciste ${nombre(g, R)} y toca ${nombre(q, R)}.`;
+  if (g.boton === paso.boton && q.seg >= 5 && paso.estado === 'apagado' && g.tipo === 'sostener') texto += ' Soltaste antes de que entrara a emparejar.';
   if (efecto) texto += ` En el equipo real sirve para ${efecto}.`;
   return { bien: false, texto };
 }

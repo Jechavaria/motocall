@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -32,6 +33,14 @@ class MainActivity : Activity() {
         }
         lab = Laboratorio(this, ::emitir)
         web.addJavascriptInterface(lab, "Nativo")
+        web.isVerticalScrollBarEnabled = false; web.isHorizontalScrollBarEnabled = false
+        // La app dibuja detrás de la barra de estado; la web deja libre ese espacio con --arriba y --abajo.
+        @Suppress("DEPRECATION") if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
+        else window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        @Suppress("DEPRECATION") web.setOnApplyWindowInsetsListener { _, i ->
+            val e = resources.displayMetrics.density; lab.bordes = "${(i.systemWindowInsetTop / e).toInt()},${(i.systemWindowInsetBottom / e).toInt()}"
+            web.evaluateJavascript("window.motocallMargen && motocallMargen()", null); i
+        }
         setContentView(web)
         web.loadUrl("file:///android_asset/index.html")
     }

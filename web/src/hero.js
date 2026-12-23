@@ -1,3 +1,4 @@
+import { I, M, sostener, toque, doble } from './pasos.js';
 // Datos del FreedConn Hero (primera generación).
 // certeza: 'manual' = lo dice el manual | 'conflicto' = las copias se contradicen
 //          'hipotesis' = deducción nuestra | 'probado' = visto en un Hero real (video del 22-12-2026)
@@ -20,7 +21,7 @@ export function luz(estado, seg) {
   const x = LUCES[estado].find(([a, b]) => seg >= a && seg < b); return x ? x[2] : null;
 }
 export const hero = {
-  id: 'hero', nombre: 'Hero', teclas: { siguiente: 'arriba', anterior: 'abajo', multi: 'multi' }, maxPilotos: 6, medidas: [90, 48, 21],
+  id: 'hero', nombre: 'Hero', teclas: { siguiente: 'arriba', anterior: 'abajo', multi: 'multi' }, volumen: { sube: 'arriba', baja: 'abajo' }, maxPilotos: 6, empareja: EMPAREJA, espalda: true, colores: true, probado: true, medidas: [90, 48, 21],
   botones: {
     intercom: { nombre: 'Encendido / intercom', corto: 'Intercom', donde: 'extremo izquierdo del panel' },
     multi: { nombre: 'Multifunción', corto: 'Multifunción', donde: 'extremo derecho del panel' },
@@ -70,9 +71,6 @@ export const pruebas = [
 export const dice = (e) => e.tipo === 'tecla' ? { siguiente: 'Canción siguiente', anterior: 'Canción anterior', multi: 'Pausa o reproducir' }[e.tecla]
   : e.tipo === 'volumen' ? (e.sube ? 'Subió el volumen' : 'Bajó el volumen') : e.tipo === 'foco' ? 'Se abrió otra pantalla encima' : e.conectado ? 'El celular se reconectó' : 'El celular se desconectó';
 
-const I = 'intercom', M = 'multi';
-const sostener = seg => ({ tipo: 'sostener', seg });
-const toque = { tipo: 'toque' }, doble = { tipo: 'doble' };
 
 const borrar = (quien = 'Todos') => ({
   quien, estado: 'encendido', boton: I, gesto: sostener(8), certeza: 'manual',
@@ -106,7 +104,7 @@ export const procedimientos = [
     ],
   },
   {
-    id: 'musica', titulo: 'Compartir música', sub: 'Solo entre dos Hero',
+    id: 'musica', titulo: 'Compartir música', sub: 'Solo entre dos Hero', pilotos: 2,
     pasos: () => [
       { quien: 'Los dos', certeza: 'manual', titulo: 'Primero, en pareja',
         texto: 'Los dos equipos deben estar emparejados entre ellos como intercom de dos.',
@@ -161,3 +159,4 @@ export function diagnostico(n, a) {
   r.push({ texto: 'Si nada funciona, armen el grupo de nuevo desde cero.', certeza: 'manual' });
   return r;
 }
+Object.assign(hero, { procedimientos, diagnostico, pruebas, luz, tramos, aprende });

@@ -63,3 +63,9 @@ test('la entrada termina y el inicio muestra la versión del paquete', async () 
   const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url))); const a = abre(); assert.equal(a.q('#intro'), null); assert.equal(a.q('.pie').textContent, `Versión ${version}`); assert.equal(a.q('#titulo').textContent, 'MotoCall');
   a.clic('[data-ir=grupo]'); assert.equal(a.q('#titulo').textContent, 'Hablar en grupo'); assert.deepEqual(a.errores, []);
 });
+for (const id of ['tmaxspro', 'tmaxpro', 'sc', 'vb', 'v6']) test(`${id}: se elige, se recuerda y todas sus guías llegan al final`, () => {
+  const { w, q, clic, txt, errores } = abre(); clic(`[data-modelo=${id}]`); assert.equal(q(`[data-modelo=${id}]`).getAttribute('aria-pressed'), 'true'); assert.equal(w.localStorage.getItem('modelo'), id);
+  for (const g of ['grupo', 'musica', 'celular', 'otra', 'volver', 'borrar']) { clic(`[data-ir=${g}]`); let n = 0; while (!q('[data-ir]') && n++ < 30) { assert.doesNotMatch(txt(), /\[object|undefined|NaN|Hero en/); clic('#sig'); } assert.ok(q('[data-ir]'), g); }
+  clic('[data-ir=fila]'); assert.equal(q('.pilotos').children.length, ['sc', 'vb'].includes(id) ? 2 : 5); w.motocallAtras(); clic('[data-ir=explorar]'); assert.equal(q('[data-color]'), null); assert.match(txt(), /rueda/); assert.ok(q('[data-boton=derecha]')); assert.deepEqual(errores, []);
+});
+test('la rueda del casco real se refleja como giro', () => { const { N } = falso(), { w, clic, txt } = abre(N); clic('[data-modelo=tmaxspro]'); clic('[data-ir=explorar]'); clic('#real'); w.motocallNativo({ tipo: 'volumen', sube: true }); assert.match(txt(), /Rueda a la derecha, girar y sostener/); assert.match(txt(), /subir el volumen/); });

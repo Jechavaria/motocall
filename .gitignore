@@ -13,3 +13,4 @@ android/app/src/main/assets/
 motocall-informe-*.txt
 .claude/settings.local.json
 eslabon-informe-*.txt
+.unslop-anything/
