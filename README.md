@@ -1,6 +1,6 @@
 # MotoCall
 
-[![Versión](https://img.shields.io/github/v/release/Jechavaria/motocall?include_prereleases&label=versi%C3%B3n)](https://github.com/Jechavaria/motocall/releases) [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE) ![Android 8 o superior](https://img.shields.io/badge/Android-8%2B-3ddc84)
+[![Versión](https://img.shields.io/github/v/release/Jechavaria/motocall?include_prereleases&label=versi%C3%B3n)](https://github.com/Jechavaria/motocall/releases) [![Pruebas](https://github.com/Jechavaria/motocall/actions/workflows/pruebas.yml/badge.svg)](https://github.com/Jechavaria/motocall/actions/workflows/pruebas.yml) [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE) ![Android 8 o superior](https://img.shields.io/badge/Android-8%2B-3ddc84)
 
 App Android no oficial para intercomunicadores de moto **FreedConn** (Hero, T-Max S Pro, T-Max Pro, T-COM SC, VB y V6): un manual interactivo con el equipo en 3D, guías paso a paso y un laboratorio Bluetooth de solo lectura.
 
